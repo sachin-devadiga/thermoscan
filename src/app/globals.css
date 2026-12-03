@@ -1,0 +1,145 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-manrope: "Manrope", system-ui, sans-serif;
+  --font-inter: "Inter", system-ui, sans-serif;
+  --navy: #142b45;
+  --midnight: #0b1929;
+  --blue: #2463a6;
+  --orange: #f47b35;
+  --mist: #f4f6f8;
+  --line: #e2e8f0;
+  --ink: #172b40;
+  --slate: #64748b;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: #ffffff;
+  color: var(--ink);
+  font-family: var(--font-inter), system-ui, sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-manrope), system-ui, sans-serif;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+::selection {
+  background-color: var(--orange);
+  color: var(--midnight);
+}
+
+:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 3px;
+}
+
+a,
+button,
+summary,
+input,
+select,
+textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+summary {
+  list-style: none;
+}
+
+/* A restrained scanning line used once, over illustrative thermal imagery. */
+.thermal-scan-line {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(244, 123, 53, 0.8),
+    rgba(255, 255, 255, 0.9),
+    rgba(244, 123, 53, 0.8),
+    transparent
+  );
+  box-shadow: 0 0 12px rgba(244, 123, 53, 0.35);
+  animation: scan-line 9s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes scan-line {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.65;
+  }
+  90% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translateY(500px);
+    opacity: 0;
+  }
+}
+
+/* Signature ThermoScan spectrum bar matching the official logo */
+.thermal-spectrum-bar {
+  background: linear-gradient(
+    90deg,
+    #f59e0b 0%,
+    #f47b35 38%,
+    #0ea5e9 82%,
+    #2463a6 100%
+  );
+}
+
+/* Native dialog helpers */
+dialog::backdrop {
+  background: rgba(11, 25, 41, 0.72);
+  backdrop-filter: blur(4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .thermal-scan-line {
+    display: none;
+  }
+}
